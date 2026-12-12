@@ -15,13 +15,16 @@ class IncidentRecord(BaseModel):
             raise ValueError("report date cannot be in the future")
         return value
 
-good = IncidentRecord(location="Kumasi Central Market", incident_type="Fire", severity="HIGH", report_date="2026-12-01")
-print(good)
+    
+if __name__ == "__main__":
 
-try:
-    bad = IncidentRecord(location="Accra", incident_type="flood", severity="HIGH", report_date="2027-06-01")
-    print(bad)
-except ValidationError as e:
-    print("NEEDS HUMAN REVIEW")
-    print(e.error_count(), "problems found")
-    print(e)
+    good = IncidentRecord(location="Kumasi Central Market", incident_type="Fire", severity="HIGH", report_date="2026-12-01")
+    print(good)
+
+    try:
+        bad = IncidentRecord(location="Accra", incident_type="flood", severity="HIGH", report_date="2027-06-01")
+        print(bad)
+    except ValidationError as e:
+        print("NEEDS HUMAN REVIEW")
+        print(e.error_count(), "problems found")
+        print(e)
