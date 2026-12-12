@@ -1,16 +1,25 @@
-from pydantic import BaseModel, ValidationError
+from pydantic import BaseModel, ValidationError, field_validator
 from typing import Literal
+from datetime import date
 
 class IncidentRecord(BaseModel):
     location: str
     incident_type: str
     severity: Literal["LOW", "MEDIUM", "HIGH"]
+    report_date: date
 
-good = IncidentRecord(location="Kumasi Central Market", incident_type="Fire", severity="HIGH")
+    @field_validator("report_date")
+    @classmethod
+    def not_in_future(cls, value: date) -> date:
+        if value > date.today():
+            raise ValueError("report date cannot be in the future")
+        return value
+
+good = IncidentRecord(location="Kumasi Central Market", incident_type="Fire", severity="HIGH", report_date="2026-12-01")
 print(good)
 
 try:
-    bad = IncidentRecord(location=42, incident_type=None, severity= "very high")
+    bad = IncidentRecord(location="Accra", incident_type="flood", severity="HIGH", report_date="2027-06-01")
     print(bad)
 except ValidationError as e:
     print("NEEDS HUMAN REVIEW")
