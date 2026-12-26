@@ -4,7 +4,8 @@ class Incident:
         self.incident_type = incident_type
 
     def summary(self) -> str:
-        return(f"{self.incident_type.upper()} at {self.location}")
+        return f"{self.incident_type.upper()} at {self.location}"
+
 
 fire = Incident("Kumasi Central Market", "fire")
 flood = Incident("Accra Kaneshie", "flood")
