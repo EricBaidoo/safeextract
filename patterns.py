@@ -4,7 +4,8 @@ import re
 def redact_pii(text: str) -> str:
     """Hide personal data in a text."""
     text = re.sub(r"\b0\d{9}\b", "[PHONE]", text)
-    text = re.sub(r"[\w.-]+@[\w.-]+[\w]", "[EMAIL]", text)
+    text = re.sub(r"\+233(\(0\))?\d{9}\b", "[PHONE]", text)
+    text = re.sub(r"[\w.+'-]+@[\w.-]+[\w]", "[EMAIL]", text)
     text = re.sub(r"GHA-\d{9}-\d{1}\b", "[GHANA_CARD]", text)
     return text
 
